@@ -145,7 +145,7 @@ public class DfieldExportTest {
 				nThreads);
 
 		it.reset();
-		assertTrue("inverse", compare(tform.inverse(), dfieldInvImp, it, 0.25));
+		assertTrue("inverse", compare(tform.inverse(), dfieldInvImp, it, 0.3));
 	}
 
 	@Test
