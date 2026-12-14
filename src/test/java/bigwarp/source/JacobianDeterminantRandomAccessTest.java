@@ -30,6 +30,7 @@ import org.junit.Test;
 import bigwarp.source.JacobianDeterminantRandomAccess.JacobianDeterminantRandomAccessibleInterval;
 import net.imglib2.FinalInterval;
 import net.imglib2.RealRandomAccess;
+import net.imglib2.realtransform.AffineTransform;
 import net.imglib2.realtransform.AffineTransform3D;
 import net.imglib2.realtransform.inverse.RealTransformFiniteDerivatives;
 import net.imglib2.type.numeric.real.DoubleType;
@@ -91,6 +92,21 @@ public class JacobianDeterminantRandomAccessTest
 		final RealRandomAccess< DoubleType > ra = jacobianDeterminantAccess( affine, new FinalInterval( 4, 4, 4 ) );
 		ra.setPosition( new double[] { 2, 2, 2 } );
 		assertEquals( expectedDet, ra.get().getRealDouble(), EPS );
+	}
+
+	/**
+	 * The static determinant of a 2d jacobian, which the random access never
+	 * sees since it is always 3d.
+	 */
+	@Test
+	public void testDeterminant2d()
+	{
+		final AffineTransform jacobian = new AffineTransform( 2 );
+		jacobian.set(
+				2.0, 1.0, 9.0,
+				0.5, 3.0, -4.0 );
+
+		assertEquals( 2.0 * 3.0 - 1.0 * 0.5, JacobianDeterminantRandomAccess.determinant( jacobian ), EPS );
 	}
 
 	private static RealRandomAccess< DoubleType > jacobianDeterminantAccess(

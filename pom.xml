@@ -126,13 +126,18 @@
 
 		<!-- NB: Deploy releases to the SciJava Maven repository. -->
 		<releaseProfiles>sign,deploy-to-scijava</releaseProfiles>
+		
+		<jitk-tps.version>3.0.5-SNAPSHOT</jitk-tps.version>
 
-		<n5.version>4.0.2-SNAPSHOT</n5.version>
+		<n5.version>4.0.2</n5.version>
 		<n5-zarr.version>2.0.2</n5-zarr.version>
 		<n5-universe.version>4.0.0-SNAPSHOT</n5-universe.version>
 		<n5-viewer_fiji.version>6.2.1-SNAPSHOT</n5-viewer_fiji.version>
 		<n5-ij.version>5.0.1-SNAPSHOT</n5-ij.version>
 
+		<imglib2-realtransform.version>4.0.7-SNAPSHOT</imglib2-realtransform.version>
+
+		<enforcer.skip>true</enforcer.skip>
 	</properties>
 
 	<repositories>
@@ -329,6 +334,10 @@
 			<groupId>com.beust</groupId>
 			<artifactId>jcommander</artifactId>
 			<version>${jcommander.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>info.picocli</groupId>
+			<artifactId>picocli</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>se.sawano.java</groupId>
