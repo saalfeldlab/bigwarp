@@ -58,7 +58,6 @@ import org.janelia.saalfeldlab.n5.universe.N5DatasetDiscoverer;
 import org.janelia.saalfeldlab.n5.universe.N5Factory;
 import org.janelia.saalfeldlab.n5.universe.N5FactoryWithCache;
 import org.janelia.saalfeldlab.n5.universe.N5TreeNode;
-import org.janelia.saalfeldlab.n5.universe.StorageFormat;
 import org.janelia.saalfeldlab.n5.universe.metadata.MultiscaleMetadata;
 import org.janelia.saalfeldlab.n5.universe.metadata.N5Metadata;
 import org.janelia.saalfeldlab.n5.universe.metadata.SpatialMetadata;
@@ -2119,34 +2118,16 @@ public class BigWarpInit {
 		@Override
 		public N5Reader apply(final String n5UriOrPath) {
 
-			N5Reader n5;
 			if (n5UriOrPath == null || n5UriOrPath.isEmpty())
 				return null;
 
-			String rootPath = null;
-			if (n5UriOrPath.contains("?")) {
-
-				// need to strip off storage format for n5uri to correctly remove query;
-				final Pair<StorageFormat, URI> fmtUri = StorageFormat.parseUri(n5UriOrPath);
-				final StorageFormat format = fmtUri.getA();
-
-				final N5URI n5uri = new N5URI(URI.create(fmtUri.getB().toString()));
-				// add the format prefix back if it was present
-				rootPath = format == null ? n5uri.getContainerPath() : format.toString().toLowerCase() + ":" + n5uri.getContainerPath();
-			}
-
-			if (rootPath == null) {
-				rootPath = n5UriOrPath;
-			}
-
-			final N5Factory factory = sharedN5Factory(); // uses cache
+			// the factory splits off the storage prefix, query (group) and fragment (attribute)
 			try {
-				n5 = factory.openReader(rootPath);
+				return sharedN5Factory().openReader(n5UriOrPath); // uses cache
 			} catch (final N5Exception e) {
 				IJ.error(e.getMessage());
 				return null;
 			}
-			return n5;
 		}
 	}
 

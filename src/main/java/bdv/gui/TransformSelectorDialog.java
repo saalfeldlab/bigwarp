@@ -105,7 +105,7 @@ import org.janelia.saalfeldlab.n5.ui.N5SwingTreeNode;
 import org.janelia.saalfeldlab.n5.ui.TranslationResultPanel;
 import org.janelia.saalfeldlab.n5.universe.N5DatasetDiscoverer;
 import org.janelia.saalfeldlab.n5.universe.N5TreeNode;
-import org.janelia.saalfeldlab.n5.universe.StorageFormat;
+import org.janelia.saalfeldlab.n5.universe.factory.StorageFormat;
 import org.janelia.saalfeldlab.n5.universe.metadata.N5GenericSingleScaleMetadataParser;
 import org.janelia.saalfeldlab.n5.universe.metadata.N5Metadata;
 import org.janelia.saalfeldlab.n5.universe.metadata.N5MetadataParser;
@@ -631,7 +631,7 @@ public class TransformSelectorDialog {
 			gson = gsonBuilder.create();
 		}
 
-		final Optional<TranslatedN5Reader> translatedN5 = translationPanel.getTranslatedN5Optional(n5, gson);
+		final Optional<TranslatedN5Reader> translatedN5 = translationPanel.getTranslatedN5Optional(n5);
 		if (translatedN5.isPresent()) {
 			n5 = translatedN5.get();
 		}
@@ -693,7 +693,7 @@ public class TransformSelectorDialog {
 		}
 
 		boolean isTranslated = false;
-		final Optional<TranslatedN5Reader> translatedN5 = translationPanel.getTranslatedN5Optional(n5, gson);
+		final Optional<TranslatedN5Reader> translatedN5 = translationPanel.getTranslatedN5Optional(n5);
 		if (translatedN5.isPresent()) {
 			n5 = translatedN5.get();
 			isTranslated = true;
@@ -825,8 +825,8 @@ public class TransformSelectorDialog {
 			final TranslatedN5Reader xlatedN5 = (TranslatedN5Reader)n5;
 			translationResultPanel.set(
 					xlatedN5.getGson(),
-					xlatedN5.getTranslation().getOrig(),
-					xlatedN5.getTranslation().getTranslated());
+					xlatedN5.getOriginalHierarchy(),
+					xlatedN5.getTranslatedHierarchy());
 		}
 
 		detectCalled = true;
@@ -1021,21 +1021,14 @@ public class TransformSelectorDialog {
 		private static final long serialVersionUID = 6765664180035018335L;
 
 		@Override
-		public Object stringToValue(String inputArg) throws ParseException {
+		public Object stringToValue(String input) throws ParseException {
 
-			if (inputArg == null || inputArg.isEmpty())
+			if (input == null || input.isEmpty())
 				return null;
 
 			// Check if the input starts with a format string 
 			// one of "h5:", "hdf5:", "n5:", "zarr:", etc
-			String fmt = null;
-			String input = inputArg;
-			final Pair<StorageFormat, String> fmtAndUri = StorageFormat.getStorageFromNestedScheme(input);
-			final StorageFormat format = fmtAndUri.getA();
-			if (format != null)
-				fmt = format.toString().toLowerCase() + "://";
-
-			input = fmtAndUri.getB();
+			final StorageFormat fmt = StorageFormat.fromScheme(getScheme(input));
 
 			N5URI n5uri = null;
 			try {
@@ -1063,8 +1056,17 @@ public class TransformSelectorDialog {
 
 			throw new ParseException("input " + input + " not a valid URI", 0);
 		}
+		
+		private String getScheme( String inputString ) {
 
-		private URI addTypeScheme(String typeScheme, URI uri) {
+			final int i = inputString.indexOf(':');
+			if( i <= 0 ) 
+				return null;
+
+			return inputString.substring(0, (i-1));
+		}
+
+		private URI addTypeScheme(StorageFormat typeScheme, URI uri) {
 
 			if (typeScheme == null)
 				return uri;
