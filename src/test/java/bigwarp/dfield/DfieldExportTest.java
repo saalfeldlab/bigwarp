@@ -22,7 +22,6 @@
 package bigwarp.dfield;
 
 import static org.junit.Assert.assertArrayEquals;
-import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
@@ -39,11 +38,9 @@ import org.janelia.saalfeldlab.n5.DatasetAttributes;
 import org.janelia.saalfeldlab.n5.N5Exception;
 import org.janelia.saalfeldlab.n5.N5Writer;
 import org.janelia.saalfeldlab.n5.RawCompression;
-import org.janelia.saalfeldlab.n5.codec.DatasetCodecInfo;
 import org.janelia.saalfeldlab.n5.imglib2.N5DisplacementField;
-import org.janelia.saalfeldlab.n5.universe.N5Factory;
+import org.janelia.saalfeldlab.n5.universe.factory.N5Factory;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 
 import bdv.gui.ExportDisplacementFieldFrame;
@@ -449,7 +446,9 @@ public class DfieldExportTest {
 
 		// read back with the same gson adapters the export wrote with, so the v05
 		// CoordinateTransform interface can be deserialized
-		try (final N5Writer n5 = new N5Factory().gsonBuilder(NgffTransformations.gsonBuilder()).openWriter(zarrBasePath)) {
+		try (final N5Writer n5 = new N5Factory()
+				.options(opts -> opts.gsonBuilder(NgffTransformations.gsonBuilder()))
+				.openWriter(zarrBasePath)) {
 
 			assertTrue(n5.exists(fDset));
 

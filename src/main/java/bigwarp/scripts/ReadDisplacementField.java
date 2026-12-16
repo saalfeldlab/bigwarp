@@ -30,7 +30,7 @@ import org.janelia.saalfeldlab.n5.N5Exception;
 import org.janelia.saalfeldlab.n5.N5Reader;
 import org.janelia.saalfeldlab.n5.imglib2.N5DisplacementField;
 import org.janelia.saalfeldlab.n5.imglib2.N5Utils;
-import org.janelia.saalfeldlab.n5.universe.N5Factory;
+import org.janelia.saalfeldlab.n5.universe.factory.N5Factory;
 import org.janelia.saalfeldlab.n5.universe.metadata.axes.Axis;
 import org.janelia.saalfeldlab.n5.universe.metadata.axes.AxisUtils;
 import org.janelia.saalfeldlab.n5.universe.metadata.axes.CoordinateSystem;
@@ -108,7 +108,7 @@ public class ReadDisplacementField  implements Callable<Void>, Command {
 
 	private <T extends RealType<T> & NativeType<T>> RandomAccessibleInterval<T> readDataAndMetadata() {
 
-		try (N5Reader n5 = new N5Factory().gsonBuilder(NgffTransformations.gsonBuilder()).openReader(n5Root)) {
+		try (N5Reader n5 = new N5Factory().options(opts -> opts.gsonBuilder(NgffTransformations.gsonBuilder())).openReader(n5Root)) {
 
 			if( isN5Field(n5, n5Dataset))
 				return readN5(n5, n5Dataset);

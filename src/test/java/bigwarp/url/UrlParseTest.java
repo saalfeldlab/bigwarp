@@ -38,7 +38,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.janelia.saalfeldlab.n5.N5Exception;
 import org.janelia.saalfeldlab.n5.N5KeyValueReader;
 import org.janelia.saalfeldlab.n5.hdf5.N5HDF5Reader;
-import org.janelia.saalfeldlab.n5.universe.N5Factory;
+import org.janelia.saalfeldlab.n5.universe.factory.N5Factory;
 import org.janelia.saalfeldlab.n5.zarr.ZarrKeyValueReader;
 import org.junit.Before;
 import org.junit.Ignore;

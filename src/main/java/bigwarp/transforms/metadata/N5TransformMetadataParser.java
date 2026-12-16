@@ -27,7 +27,7 @@ import java.util.Optional;
 
 import org.janelia.saalfeldlab.n5.N5Exception;
 import org.janelia.saalfeldlab.n5.N5Reader;
-import org.janelia.saalfeldlab.n5.universe.N5Factory;
+import org.janelia.saalfeldlab.n5.universe.factory.N5Factory;
 import org.janelia.saalfeldlab.n5.universe.N5TreeNode;
 import org.janelia.saalfeldlab.n5.universe.metadata.N5MetadataParser;
 import org.janelia.saalfeldlab.n5.universe.metadata.ome.ngff.scene.NgffScene;
@@ -75,7 +75,7 @@ public class N5TransformMetadataParser implements N5MetadataParser<N5TransformMe
 	@Override
 	public Optional<N5TransformMetadata> parseMetadata(N5Reader n5, N5TreeNode node) {
 
-		final N5Reader n5Tform = new N5Factory().gsonBuilder( NgffTransformations.gsonBuilder() ).openReader( n5.getURI().toString() );
+		final N5Reader n5Tform = new N5Factory().options(opts -> opts.gsonBuilder(NgffTransformations.gsonBuilder())).openReader( n5.getURI().toString() );
 		for (final String key : transformKeys) {
 
 			final CoordinateTransform<?>[] cts;

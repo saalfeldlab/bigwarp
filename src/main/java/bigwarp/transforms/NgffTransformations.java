@@ -51,7 +51,7 @@ import org.janelia.saalfeldlab.n5.codec.DatasetCodecInfo;
 //import org.janelia.saalfeldlab.n5.codec.dataset.CastValueCodecInfo.Rounding;
 //import org.janelia.saalfeldlab.n5.codec.dataset.ScaleOffsetCastCodecInfo;
 import org.janelia.saalfeldlab.n5.imglib2.N5Utils;
-import org.janelia.saalfeldlab.n5.universe.N5Factory;
+import org.janelia.saalfeldlab.n5.universe.factory.N5Factory;
 import org.janelia.saalfeldlab.n5.universe.metadata.axes.Axis;
 import org.janelia.saalfeldlab.n5.universe.metadata.axes.CoordinateSystem;
 import org.janelia.saalfeldlab.n5.universe.metadata.ome.ngff.NgffSingleScaleAxesMetadata;
@@ -265,7 +265,7 @@ public class NgffTransformations
 		try {
 			final N5URI n5url = new N5URI(url);
 			final String loc = n5url.getContainerPath();
-			final N5Reader n5 = new N5Factory().gsonBuilder(BigWarpInit.gsonBuilder(true)).openReader(loc);
+			final N5Reader n5 = new N5Factory().options(opts -> opts.gsonBuilder(BigWarpInit.gsonBuilder(true))).openReader(loc);
 			return openTransformN5(n5, url);
 		} catch (final URISyntaxException e) {}
 

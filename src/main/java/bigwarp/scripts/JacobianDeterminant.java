@@ -36,7 +36,7 @@ import java.util.stream.Collectors;
 import org.janelia.saalfeldlab.n5.N5Reader;
 import org.janelia.saalfeldlab.n5.ij.N5Importer;
 import org.janelia.saalfeldlab.n5.ij.N5ScalePyramidExporter;
-import org.janelia.saalfeldlab.n5.universe.N5Factory;
+import org.janelia.saalfeldlab.n5.universe.factory.N5Factory;
 
 import bigwarp.landmarks.LandmarkTableModel;
 import bigwarp.scripts.CompareUtils.TransformType;

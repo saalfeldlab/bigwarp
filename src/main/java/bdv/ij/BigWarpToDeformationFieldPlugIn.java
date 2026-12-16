@@ -47,7 +47,7 @@ import org.janelia.saalfeldlab.n5.XzCompression;
 import org.janelia.saalfeldlab.n5.blosc.BloscCompression;
 import org.janelia.saalfeldlab.n5.ij.N5ScalePyramidExporter;
 import org.janelia.saalfeldlab.n5.imglib2.N5DisplacementField;
-import org.janelia.saalfeldlab.n5.universe.N5Factory;
+import org.janelia.saalfeldlab.n5.universe.factory.N5Factory;
 import org.janelia.saalfeldlab.n5.universe.metadata.ome.ngff.OmeNgffMetadataParser;
 import org.janelia.saalfeldlab.n5.universe.metadata.ome.ngff.coordinateTransformations.TransformUtils;
 import org.janelia.saalfeldlab.n5.universe.metadata.ome.ngff.v06.transformations.CoordinateTransform;
@@ -504,7 +504,8 @@ public class BigWarpToDeformationFieldPlugIn implements PlugIn
 		final String name = input + " to " + output;
 
 		final String dataset = (n5Dataset == null) ? "" : n5Dataset;
-		final N5Factory factory = new N5Factory().gsonBuilder( NgffTransformations.gsonBuilder() );
+		final N5Factory factory = new N5Factory()
+				.options(opts -> opts.gsonBuilder(NgffTransformations.gsonBuilder()));
 		final N5Writer n5 = factory.openWriter( n5BasePath );
 
 		final ThinPlateSplineCoordinateTransform ct = ThinPlateSplineCoordinateTransform.options()
@@ -573,7 +574,8 @@ public class BigWarpToDeformationFieldPlugIn implements PlugIn
 			return;
 
 		final String dataset = (n5Dataset == null) ? "" : n5Dataset;
-		final N5Factory factory = new N5Factory().gsonBuilder(NgffTransformations.gsonBuilder());
+		final N5Factory factory = new N5Factory()
+				.options(opts -> opts.gsonBuilder(NgffTransformations.gsonBuilder()));
 		final N5Writer n5 = factory.openWriter(n5BasePath);
 		NgffTransformations.addCoordinateTransformations(n5, dataset, ct);
 
@@ -766,7 +768,8 @@ public class BigWarpToDeformationFieldPlugIn implements PlugIn
 		blockSize[ 0 ] = spatialBlockSize.length;
 		System.arraycopy( spatialBlockSize, 0, blockSize, 1, spatialBlockSize.length );
 
-		final N5Factory factory = new N5Factory().gsonBuilder( NgffTransformations.gsonBuilder() );
+		final N5Factory factory = new N5Factory()
+				.options(opts -> opts.gsonBuilder(NgffTransformations.gsonBuilder()));
 		final N5Writer n5 = factory.openWriter( n5BasePath );
 
 

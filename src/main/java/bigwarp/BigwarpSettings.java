@@ -38,7 +38,7 @@ import java.util.stream.Collectors;
 
 import org.janelia.saalfeldlab.n5.N5URI;
 import org.janelia.saalfeldlab.n5.imglib2.N5DisplacementField;
-import org.janelia.saalfeldlab.n5.universe.N5Factory;
+import org.janelia.saalfeldlab.n5.universe.factory.N5Factory;
 import org.scijava.listeners.Listeners;
 
 import com.google.gson.Gson;
